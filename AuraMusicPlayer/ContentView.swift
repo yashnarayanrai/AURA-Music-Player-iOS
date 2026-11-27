@@ -6,83 +6,231 @@
 //
 
 import SwiftUI
-import CoreData
 
-struct ContentView: View {
-    @Environment(\.managedObjectContext) private var viewContext
+//struct ContentView: View {
+//    var body: some View {
+//        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+//    }
+//}
 
-    @FetchRequest(
-        sortDescriptors: [NSSortDescriptor(keyPath: \Item.timestamp, ascending: true)],
-        animation: .default)
-    private var items: FetchedResults<Item>
 
-    var body: some View {
-        NavigationView {
-            List {
-                ForEach(items) { item in
-                    NavigationLink {
-                        Text("Item at \(item.timestamp!, formatter: itemFormatter)")
-                    } label: {
-                        Text(item.timestamp!, formatter: itemFormatter)
-                    }
-                }
-                .onDelete(perform: deleteItems)
-            }
-            .toolbar {
-                ToolbarItem(placement: .navigationBarTrailing) {
-                    EditButton()
-                }
-                ToolbarItem {
-                    Button(action: addItem) {
-                        Label("Add Item", systemImage: "plus")
-                    }
-                }
-            }
-            Text("Select an item")
-        }
-    }
+import SwiftUI
 
-    private func addItem() {
-        withAnimation {
-            let newItem = Item(context: viewContext)
-            newItem.timestamp = Date()
+enum AppTab: String, CaseIterable {
 
-            do {
-                try viewContext.save()
-            } catch {
-                // Replace this implementation with code to handle the error appropriately.
-                // fatalError() causes the application to generate a crash log and terminate. You should not use this function in a shipping application, although it may be useful during development.
-                let nsError = error as NSError
-                fatalError("Unresolved error \(nsError), \(nsError.userInfo)")
-            }
-        }
-    }
+    case home = "Home"
+    case player = "Player"
+    case library = "Library"
+    case visualizer = "Visual"
 
-    private func deleteItems(offsets: IndexSet) {
-        withAnimation {
-            offsets.map { items[$0] }.forEach(viewContext.delete)
+    var icon: String {
 
-            do {
-                try viewContext.save()
-            } catch {
-                // Replace this implementation with code to handle the error appropriately.
-                // fatalError() causes the application to generate a crash log and terminate. You should not use this function in a shipping application, although it may be useful during development.
-                let nsError = error as NSError
-                fatalError("Unresolved error \(nsError), \(nsError.userInfo)")
-            }
+        switch self {
+
+        case .home:
+            return "house.fill"
+
+        case .player:
+            return "play.circle.fill"
+
+        case .library:
+            return "music.note.list"
+
+        case .visualizer:
+            return "waveform"
         }
     }
 }
 
-private let itemFormatter: DateFormatter = {
-    let formatter = DateFormatter()
-    formatter.dateStyle = .short
-    formatter.timeStyle = .medium
-    return formatter
-}()
+struct ContentView: View {
+
+    @StateObject private var viewModel = PlayerViewModel()
+
+    @State private var selectedTab: AppTab = .home
+
+    var body: some View {
+
+        VStack(spacing: 0) {
+
+            // Main screens
+
+            Group {
+
+                switch selectedTab {
+
+                case .home:
+
+                    HomeView(songs: viewModel.songs) { song in
+
+                        viewModel.selectSong(song)
+
+                        selectedTab = .player
+                    }
+
+                case .player:
+
+                    PlayerView(
+                        song: viewModel.selectedSong,
+                        songIndex: viewModel.selectedSongIndex,
+                        isPlaying: viewModel.audioPlayer.isPlaying,
+                        currentTime: viewModel.audioPlayer.currentTime,
+                        duration: viewModel.audioPlayer.duration,
+                        onPlayPause: {
+                            viewModel.togglePlayback()
+                        },
+                        onNext: {
+                            viewModel.nextSong()
+                        },
+                        onPrevious: {
+                            viewModel.previousSong()
+                        },
+                        onSeek: { time in
+                            viewModel.seek(to: time)
+                        },
+                        waveform: viewModel.audioPlayer.waveform
+                    )
+
+                case .library:
+
+                    LibraryView(songs: viewModel.songs) { song in
+
+                        viewModel.selectSong(song)
+
+                        selectedTab = .player
+                    }
+
+                case .visualizer:
+
+                    VisualizerView(
+                        waveform: viewModel.audioPlayer.waveform,
+                        equalizer: viewModel.audioPlayer.equalizer,
+                        spectrum: viewModel.audioPlayer.spectrum
+                    )
+                }
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+
+            // Mini player
+
+            if selectedTab != .player {
+
+                HStack(spacing: 12) {
+
+                    Button {
+                        selectedTab = .player
+                    } label: {
+
+                        HStack(spacing: 12) {
+
+                            AlbumArtwork(
+                                index: viewModel.selectedSongIndex
+                            )
+                            .frame(width: 45, height: 45)
+
+                            VStack(alignment: .leading, spacing: 4) {
+
+                                Text(viewModel.selectedSong.title)
+                                    .font(.subheadline.bold())
+                                    .foregroundColor(.white)
+
+                                Text(viewModel.selectedSong.artist)
+                                    .font(.caption)
+                                    .foregroundColor(.gray)
+                            }
+
+                            Spacer()
+                        }
+                    }
+                    .buttonStyle(.plain)
+
+                    Button {
+                        viewModel.togglePlayback()
+                    } label: {
+
+                        Image(
+                            systemName:
+                                viewModel.audioPlayer.isPlaying
+                                ? "pause.fill"
+                                : "play.fill"
+                        )
+                        .foregroundColor(.white)
+                        .font(.title3)
+                    }
+                }
+                .padding(12)
+                .background(AuraTheme.secondaryBackground)
+                .clipShape(RoundedRectangle(cornerRadius: 14))
+                .padding(.horizontal, 12)
+            }
+
+            // Bottom navigation
+
+            HStack {
+
+                ForEach(AppTab.allCases, id: \.self) { tab in
+
+                    Button {
+
+                        selectedTab = tab
+
+                    } label: {
+
+                        VStack(spacing: 6) {
+
+                            Image(systemName: tab.icon)
+                                .font(.system(size: 20))
+
+                            Text(tab.rawValue)
+                                .font(.caption2)
+                        }
+                        .foregroundColor(
+                            selectedTab == tab
+                            ? AuraTheme.accent
+                            : .gray
+                        )
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 12)
+                    }
+                }
+            }
+            .background(AuraTheme.secondaryBackground)
+        }
+        .background(AuraTheme.background)
+        .preferredColorScheme(.dark)
+
+        // Error presentation
+
+        .alert(
+            "Audio Error",
+            isPresented: Binding(
+                get: {
+                    viewModel.audioPlayer.errorMessage != nil
+                },
+                set: { presented in
+                    if !presented {
+                        viewModel.audioPlayer.errorMessage = nil
+                    }
+                }
+            )
+        ) {
+
+            Button("OK", role: .cancel) {
+                viewModel.audioPlayer.errorMessage = nil
+            }
+
+        } message: {
+
+            Text(
+                viewModel.audioPlayer.errorMessage ?? "Unknown error"
+            )
+        }
+    }
+}
+
+
 
 struct ContentView_Previews: PreviewProvider {
     static var previews: some View {
-        ContentView().environment(\.managedObjectContext, PersistenceController.preview.container.viewContext)
+        ContentView()
     }
 }

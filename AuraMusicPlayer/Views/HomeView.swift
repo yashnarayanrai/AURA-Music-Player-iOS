@@ -98,7 +98,7 @@ struct HomeView: View {
                             onSelectSong(song)
                         } label: {
                             HStack(spacing: 14){
-                                AlbumArtwork(index: index)
+                                AlbumArtwork(index: index, song: song)
                                     .frame(width: 62, height: 62)
                                 
                                 VStack(alignment: .leading, spacing: 5){

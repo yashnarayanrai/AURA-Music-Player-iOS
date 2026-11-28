@@ -15,7 +15,7 @@ struct MusicLibrary {
             title: "Jhumka Patola",
             artist: "Auyshmann, Sharvari, Sooraj Barjatya",
             album: "Jhumka Patola",
-            artwork: "",
+            artwork: "Jhumka Patola",
             filename: "Jhumka Patola Yeh Prem Mol Liya Ayushmann, Sharvari, Sooraj Barjatya Himesh R, Shreya G, Sonia K",
             fileExtension: "mp3",
             duration: 0
@@ -25,7 +25,7 @@ struct MusicLibrary {
             title: "Rom Rom",
             artist: "MC SQUARE, Vidyut Jammwal",
             album: "CRAKK",
-            artwork: "",
+            artwork: "Rom Rom",
             filename: "CRAKK Rom Rom (Song) MC SQUARE Vidyut Jammwal Tanishk Bagchi T-Series",
             fileExtension: "mp3",
             duration: 0
@@ -35,7 +35,7 @@ struct MusicLibrary {
             title: "Samjho Na",
             artist: "The VVAAN",
             album: "Samjho Na",
-            artwork: "",
+            artwork: "Samjho Na",
             filename: "Samjho Na - THE VVAAN Sidharth Malhotra & Tamannaah Jubin Nautiyal, Tanishk B, Suvarna, Manoj M",
             fileExtension: "mp3",
             duration: 0
@@ -55,7 +55,7 @@ struct MusicLibrary {
             title: "Jeene Laga Hoon",
             artist: "Atif Aslam, Shreya Ghoshal",
             album: "Ramaiya Vastavaiya",
-            artwork: "",
+            artwork: "Jeene Laga Hoon",
             filename: "Jeene Laga Hoon Lyrical - Ramaiya Vastavaiya Girish Kumar, Shruti Haasan Atif Aslam, Shreya Ghoshal",
             fileExtension: "mp3",
             duration: 0
@@ -65,7 +65,7 @@ struct MusicLibrary {
             title: "Shararat",
             artist: "Dhurandhar Cast",
             album: "Dhurandhar",
-            artwork: "",
+            artwork: "Shararat",
             filename: "Shararat Dhurandhar Ranveer, Aditya Dhar, Shashwat, Jasmine, Madhubanti, Ayesha, Krystle",
             fileExtension: "mp3",
             duration: 0
@@ -75,7 +75,7 @@ struct MusicLibrary {
             title: "2 Khatole",
             artist: "Masoom Sharma, Manjeet Mor, Chahal Saab, Vikash Rajana",
             album: "Haryanvi Songs 2024",
-            artwork: "",
+            artwork: "2 Khatole",
             filename: "2 Khatole MASOOM SHARMA Manjeet Mor, Chahal Saab, Vikash Rajana New Haryanvi Song 2024",
             fileExtension: "mp3",
             duration: 0
@@ -95,17 +95,17 @@ struct MusicLibrary {
             title: "Johnny Johnny",
             artist: "Akshay Kumar, Tamannaah",
             album: "Entertainment",
-            artwork: "",
+            artwork: "Johnny Johnny",
             filename: "Johnny Johnny - Entertainment Akshay Kumar & Tamannaah - Official HD Video Song 2014",
             fileExtension: "mp3",
             duration: 0
         ),
 
         Song(
-            title: "Casa Tupka Anthem",
+            title: "Casa Tupka",
             artist: "Yo Yo Honey Singh, Priyanshi",
             album: "Casa Tupka",
-            artwork: "",
+            artwork: "Casa Tupka",
             filename: "Casa Tupka Anthemo Yo Yo Honey Singh feat. Priyanshi Full Video",
             fileExtension: "mp3",
             duration: 0
@@ -116,7 +116,7 @@ struct MusicLibrary {
             title: "Raat Ke Shikari",
             artist: "Masoom Sharma, Sweta Chauhan",
             album: "Haryanvi Songs 2025",
-            artwork: "",
+            artwork: "Raat Ke Shikari",
             filename: "Raat Ke Shikari (Full Video) Masoom Sharma Sweta Chauhan Yash New Haryanvi Song 2025 Sonotek",
             fileExtension: "mp3",
             duration: 0
@@ -136,7 +136,7 @@ struct MusicLibrary {
             title: "Tuition Badmashi Kaa",
             artist: "Hemant Faujdar, Kiran, Masoom Sharma",
             album: "Haryanvi Songs",
-            artwork: "",
+            artwork: "Tuition Badmashi Kaa",
             filename: "Tuition Badmashi Kaa - Hemant Faujdar, Kiran, Masoom Sharma, Manisha Sharma, Ajay Dhankhar, AmanJaji",
             fileExtension: "mp3",
             duration: 0
@@ -146,7 +146,7 @@ struct MusicLibrary {
             title: "Ramjhol Bole Gi",
             artist: "Masoom Sharma, Sheenam Katholic",
             album: "Haryanvi Songs 2025",
-            artwork: "",
+            artwork: "Ramjhol Bole Gi",
             filename: "Ramjhol Bole Gi Masoom Sharma Sheenam Katholic Kay D Aarohi New Haryanvi Song 2025",
             fileExtension: "mp3",
             duration: 0
@@ -156,7 +156,7 @@ struct MusicLibrary {
             title: "Hookah Bar",
             artist: "Himesh Reshammiya, Akshay Kumar",
             album: "Khiladi 786",
-            artwork: "",
+            artwork: "Hookah Bar",
             filename: "Full Video Hookah Bar Khiladi 786 Akshay Kumar & Asin Himesh Reshammiya",
             fileExtension: "mp3",
             duration: 0

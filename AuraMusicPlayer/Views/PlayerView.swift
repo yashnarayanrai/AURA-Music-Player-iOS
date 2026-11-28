@@ -79,7 +79,7 @@ struct PlayerView: View {
 
             Spacer()
 
-            AlbumArtwork(index: songIndex)
+            AlbumArtwork(index: songIndex, song: song)
                 .frame(maxWidth: 310)
                 .shadow(
                     color: AuraTheme.accent.opacity(0.3),

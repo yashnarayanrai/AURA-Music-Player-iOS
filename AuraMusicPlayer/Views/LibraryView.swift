@@ -66,7 +66,7 @@ struct LibraryView: View {
 
                             HStack(spacing: 14) {
 
-                                AlbumArtwork(index: index)
+                                AlbumArtwork(index: index, song: song)
                                     .frame(width: 65, height: 65)
 
                                 VStack(alignment: .leading, spacing: 5) {

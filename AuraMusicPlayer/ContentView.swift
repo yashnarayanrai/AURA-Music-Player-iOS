@@ -7,15 +7,6 @@
 
 import SwiftUI
 
-//struct ContentView: View {
-//    var body: some View {
-//        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
-//    }
-//}
-
-
-import SwiftUI
-
 enum AppTab: String, CaseIterable {
 
     case home = "Home"
@@ -123,7 +114,7 @@ struct ContentView: View {
                         HStack(spacing: 12) {
 
                             AlbumArtwork(
-                                index: viewModel.selectedSongIndex
+                                index: viewModel.selectedSongIndex, song: viewModel.selectedSong
                             )
                             .frame(width: 45, height: 45)
 

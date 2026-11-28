@@ -8,19 +8,22 @@ AURA is a native iOS music player application developed using Swift and SwiftUI.
 
 Home Screen
 
-https://github.com/yashnarayanrai/AURA-Music-Player-iOS/blob/14891a21270156f46a0d86171dcac168d7494d09/Home.png
+![Project Screenshot](https://github.com/yashnarayanrai/AURA-Music-Player-iOS/blob/14891a21270156f46a0d86171dcac168d7494d09/Home.png)
 
 Now Playing
 
-https://github.com/yashnarayanrai/AURA-Music-Player-iOS/blob/14891a21270156f46a0d86171dcac168d7494d09/Player.png
+![Project Screenshot](https://github.com/yashnarayanrai/AURA-Music-Player-iOS/blob/14891a21270156f46a0d86171dcac168d7494d09/Player.png
+)
 
 Music Library
 
-https://github.com/yashnarayanrai/AURA-Music-Player-iOS/blob/14891a21270156f46a0d86171dcac168d7494d09/Library.png
+![Project Screenshot](https://github.com/yashnarayanrai/AURA-Music-Player-iOS/blob/14891a21270156f46a0d86171dcac168d7494d09/Library.png
+)
 
 Audio Visualizer
 
-https://github.com/yashnarayanrai/AURA-Music-Player-iOS/blob/14891a21270156f46a0d86171dcac168d7494d09/Visual.png
+![Project Screenshot](https://github.com/yashnarayanrai/AURA-Music-Player-iOS/blob/14891a21270156f46a0d86171dcac168d7494d09/Visual.png
+)
 
 ## Features
 

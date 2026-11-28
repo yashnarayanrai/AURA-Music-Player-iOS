@@ -4,6 +4,20 @@
 
 AURA is a native iOS music player application developed using Swift and SwiftUI. The project focuses on audio playback, interactive playback controls, and real-time audio visualisations using Apple's native audio frameworks.
 
+## App Preview
+
+Home Screen
+
+Now Playing
+
+Music Library
+
+Audio Visualizer
+
+## Demo Video
+
+A short demonstration of the AURA application:
+
 ## Features
 
 - **Audio Playback:** Play and pause audio tracks.
@@ -110,3 +124,5 @@ This project was developed as an iOS internship hiring assignment to demonstrate
 **Developed by:** Yash Narayan Rai  
 **Project:** AURA — Music Player for iOS  
 **Platform:** iOS 16+
+
+**AURA — Feel Every Beat.**

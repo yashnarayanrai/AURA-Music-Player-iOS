@@ -8,25 +8,25 @@
 import SwiftUI
 
 enum AppTab: String, CaseIterable {
-
+    
     case home = "Home"
     case player = "Player"
     case library = "Library"
     case visualizer = "Visual"
-
+    
     var icon: String {
-
+        
         switch self {
-
+            
         case .home:
             return "house.fill"
-
+            
         case .player:
             return "play.circle.fill"
-
+            
         case .library:
             return "music.note.list"
-
+            
         case .visualizer:
             return "waveform"
         }
@@ -34,32 +34,32 @@ enum AppTab: String, CaseIterable {
 }
 
 struct ContentView: View {
-
+    
     @StateObject private var viewModel = PlayerViewModel()
-
+    
     @State private var selectedTab: AppTab = .home
-
+    
     var body: some View {
-
+        
         VStack(spacing: 0) {
-
+            
             // Main screens
-
+            
             Group {
-
+                
                 switch selectedTab {
-
+                    
                 case .home:
-
+                    
                     HomeView(songs: viewModel.songs) { song in
-
+                        
                         viewModel.selectSong(song)
-
+                        
                         selectedTab = .player
                     }
-
+                    
                 case .player:
-
+                    
                     PlayerView(
                         song: viewModel.selectedSong,
                         songIndex: viewModel.selectedSongIndex,
@@ -80,18 +80,18 @@ struct ContentView: View {
                         },
                         waveform: viewModel.audioPlayer.waveform
                     )
-
+                    
                 case .library:
-
+                    
                     LibraryView(songs: viewModel.songs) { song in
-
+                        
                         viewModel.selectSong(song)
-
+                        
                         selectedTab = .player
                     }
-
+                    
                 case .visualizer:
-
+                    
                     VisualizerView(
                         waveform: viewModel.audioPlayer.waveform,
                         equalizer: viewModel.audioPlayer.equalizer,
@@ -100,49 +100,49 @@ struct ContentView: View {
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-
+            
             // Mini player
-
+            
             if selectedTab != .player {
-
+                
                 HStack(spacing: 12) {
-
+                    
                     Button {
                         selectedTab = .player
                     } label: {
-
+                        
                         HStack(spacing: 12) {
-
+                            
                             AlbumArtwork(
                                 index: viewModel.selectedSongIndex, song: viewModel.selectedSong
                             )
                             .frame(width: 45, height: 45)
-
+                            
                             VStack(alignment: .leading, spacing: 4) {
-
+                                
                                 Text(viewModel.selectedSong.title)
                                     .font(.subheadline.bold())
                                     .foregroundColor(.white)
-
+                                
                                 Text(viewModel.selectedSong.artist)
                                     .font(.caption)
                                     .foregroundColor(.gray)
                             }
-
+                            
                             Spacer()
                         }
                     }
                     .buttonStyle(.plain)
-
+                    
                     Button {
                         viewModel.togglePlayback()
                     } label: {
-
+                        
                         Image(
                             systemName:
                                 viewModel.audioPlayer.isPlaying
-                                ? "pause.fill"
-                                : "play.fill"
+                            ? "pause.fill"
+                            : "play.fill"
                         )
                         .foregroundColor(.white)
                         .font(.title3)
@@ -153,24 +153,24 @@ struct ContentView: View {
                 .clipShape(RoundedRectangle(cornerRadius: 14))
                 .padding(.horizontal, 12)
             }
-
+            
             // Bottom navigation
-
+            
             HStack {
-
+                
                 ForEach(AppTab.allCases, id: \.self) { tab in
-
+                    
                     Button {
-
+                        
                         selectedTab = tab
-
+                        
                     } label: {
-
+                        
                         VStack(spacing: 6) {
-
+                            
                             Image(systemName: tab.icon)
                                 .font(.system(size: 20))
-
+                            
                             Text(tab.rawValue)
                                 .font(.caption2)
                         }
@@ -188,9 +188,9 @@ struct ContentView: View {
         }
         .background(AuraTheme.background)
         .preferredColorScheme(.dark)
-
+        
         // Error presentation
-
+        
         .alert(
             "Audio Error",
             isPresented: Binding(
@@ -204,13 +204,13 @@ struct ContentView: View {
                 }
             )
         ) {
-
+            
             Button("OK", role: .cancel) {
                 viewModel.audioPlayer.errorMessage = nil
             }
-
+            
         } message: {
-
+            
             Text(
                 viewModel.audioPlayer.errorMessage ?? "Unknown error"
             )

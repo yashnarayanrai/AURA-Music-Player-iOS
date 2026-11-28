@@ -51,11 +51,3 @@ struct AlbumArtwork: View {
         .clipShape(RoundedRectangle(cornerRadius: 16))
     }
 }
-
-
-//struct AlbumArtwork_Previews: PreviewProvider {
-//    static var previews: some View{
-//        AlbumArtwork(index: 10)
-//    }
-//}
-

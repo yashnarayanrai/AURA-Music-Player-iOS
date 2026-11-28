@@ -8,7 +8,7 @@
 import Foundation
 
 struct MusicLibrary {
-
+    
     static let songs: [Song] = [
         
         Song(
@@ -70,7 +70,7 @@ struct MusicLibrary {
             fileExtension: "mp3",
             duration: 0
         ),
-
+        
         Song(
             title: "2 Khatole",
             artist: "Masoom Sharma, Manjeet Mor, Chahal Saab, Vikash Rajana",
@@ -90,7 +90,7 @@ struct MusicLibrary {
             fileExtension: "mp3",
             duration: 0
         ),
-
+        
         Song(
             title: "Johnny Johnny",
             artist: "Akshay Kumar, Tamannaah",
@@ -100,7 +100,7 @@ struct MusicLibrary {
             fileExtension: "mp3",
             duration: 0
         ),
-
+        
         Song(
             title: "Casa Tupka",
             artist: "Yo Yo Honey Singh, Priyanshi",
@@ -110,8 +110,8 @@ struct MusicLibrary {
             fileExtension: "mp3",
             duration: 0
         ),
-
-
+        
+        
         Song(
             title: "Raat Ke Shikari",
             artist: "Masoom Sharma, Sweta Chauhan",
@@ -121,7 +121,7 @@ struct MusicLibrary {
             fileExtension: "mp3",
             duration: 0
         ),
-
+        
         Song(
             title: "Party All Night",
             artist: "Yo Yo Honey Singh",
@@ -131,7 +131,7 @@ struct MusicLibrary {
             fileExtension: "mp3",
             duration: 0
         ),
-
+        
         Song(
             title: "Tuition Badmashi Kaa",
             artist: "Hemant Faujdar, Kiran, Masoom Sharma",
@@ -141,7 +141,7 @@ struct MusicLibrary {
             fileExtension: "mp3",
             duration: 0
         ),
-
+        
         Song(
             title: "Ramjhol Bole Gi",
             artist: "Masoom Sharma, Sheenam Katholic",
@@ -151,7 +151,7 @@ struct MusicLibrary {
             fileExtension: "mp3",
             duration: 0
         ),
-
+        
         Song(
             title: "Hookah Bar",
             artist: "Himesh Reshammiya, Akshay Kumar",
@@ -163,4 +163,3 @@ struct MusicLibrary {
         )
     ]
 }
-

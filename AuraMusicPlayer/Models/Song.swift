@@ -13,7 +13,6 @@ struct Song: Identifiable, Hashable {
     let artist: String
     let album: String
     let artwork: String
-    
     let filename: String
     let fileExtension: String
     let duration: TimeInterval
